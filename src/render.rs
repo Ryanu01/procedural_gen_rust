@@ -56,4 +56,11 @@ pub fn draw_world(texture: &Texture2D, world: &World) {
     );
 
     draw_text(&format!("Seed: {}", world.seed), 16.0, 28.0, 24.0, WHITE);
+    draw_text(
+        "R: new world",
+        16.0,
+        52.0,
+        20.0,
+        Color::from_rgba(180, 186, 196, 255),
+    );
 }
