@@ -1,8 +1,9 @@
 use macroquad::prelude::*;
 
-use crate::world::{Tile, World};
-
-pub const TILE_SIZE: f32 = 12.0;
+use crate::{
+    view::View,
+    world::{Tile, World},
+};
 
 pub fn tile_color(tile: Tile) -> Color {
     match tile {
@@ -33,21 +34,14 @@ pub fn build_map_texture(world: &World) -> Texture2D {
     texture
 }
 
-pub fn draw_world(texture: &Texture2D, world: &World) {
-    let map_size = vec2(
-        world.width as f32 * TILE_SIZE,
-        world.height as f32 * TILE_SIZE,
-    );
-
-    let position = vec2(
-        (screen_width() - map_size.x) * 0.5,
-        (screen_height() - map_size.y) * 0.5,
-    );
+pub fn draw_world(texture: &Texture2D, world: &World, view: &View) {
+    let map_size = vec2(world.width as f32, world.height as f32) * view.zoom;
+    let origin = vec2(screen_width(), screen_height()) * 0.5 - view.center * view.zoom;
 
     draw_texture_ex(
         texture,
-        position.x,
-        position.y,
+        origin.x,
+        origin.y,
         WHITE,
         DrawTextureParams {
             dest_size: Some(map_size),
@@ -55,9 +49,9 @@ pub fn draw_world(texture: &Texture2D, world: &World) {
         },
     );
 
-    draw_text(&format!("Seed: {}", world.seed), 16.0, 28.0, 24.0, WHITE);
+    draw_text(format!("Seed: {}", world.seed), 16.0, 28.0, 24.0, WHITE);
     draw_text(
-        "R: new world",
+        "R: new world | WASD/drag: pan | Wheel: zoom | F: reset view",
         16.0,
         52.0,
         20.0,
