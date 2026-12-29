@@ -4,6 +4,14 @@ A small interactive 2D procedural world generator built with Rust, Macroquad, an
 
 Each seed deterministically generates a 64 x 32 tile map from layered Perlin noise. Elevation and moisture are combined into six biomes, baked into a texture, and displayed in a Macroquad window with pan and zoom controls.
 
+## Screenshots
+
+| Seed `42` (startup) | Seed `321722691` | Seed `30247692` |
+| :---: | :---: | :---: |
+| ![World generated with seed 42](example_img/Screenshot_20261229_233743.png) | ![World generated with seed 321722691](example_img/Screenshot_20261229_233819.png) | ![World generated with seed 30247692](example_img/Screenshot_20261229_233916.png) |
+
+The first image shows the default startup world. The other two show regenerated worlds, where the same noise layers produce different landmasses from different seeds.
+
 ## Features
 
 - Deterministic, seed-based terrain generation using fractal Brownian motion (fBm)
@@ -99,6 +107,7 @@ The terminal output on startup and on every `R` press uses these glyphs:
 ## Project Structure
 
 ```text
+example_img/  Example renders for seeds 42, 321722691, and 30247692
 src/
   main.rs     Window entry point, application state, regenerate/reset input
   terrain.rs  Seeded elevation and moisture noise fields
